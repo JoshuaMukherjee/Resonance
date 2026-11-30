@@ -23,10 +23,10 @@ points = [1,2,5,10,15,30,50,60,70,80,90, 100, 200, 250, 300, 350, 400]
 # points = [1, 5, 10]
 
 
-repeats = 50
+repeats = 5
 
 path = '../BEMMedia/'
-scatterer_name = 'sphere-lam2.stl'
+scatterer_name = 'sphere-lam4.stl'
 
 
 
