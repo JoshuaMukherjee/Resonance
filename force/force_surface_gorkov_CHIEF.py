@@ -31,7 +31,8 @@ path = "../BEMMedia"
 
 cache = False
 
-# start_d =0.00001
+# start_d =0.00001/;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;[]
+ 
 # max_d = wavelength
 
 U_forces_x = []

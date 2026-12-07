@@ -19,7 +19,7 @@ board = TOP_BOARD
 
 path = "../BEMMedia"
 
-reflector = load_scatterer(path + '/LargeTunnel-full-lam2.stl')
+reflector = load_scatterer(path + '/LargeTunnel-Stand-lam2.stl')
 # reflector = load_scatterer(path + '/Sphere-lam1.stl')
 # d = wavelength*5
 bounds = reflector.bounds()
@@ -33,7 +33,7 @@ print(reflector.bounds())
 # vedo.show(reflector, axes=1)
 # exit()
 
-COMPUTE = False
+COMPUTE = True
 
 holo = torch.zeros(1,256,1).to(device=device)
 holo_CHIEF = torch.zeros(1,256,1).to(device=device)
@@ -43,7 +43,7 @@ if COMPUTE:
     # E = compute_E(reflector, p, board, H=H)
 
     # internal_points  = get_CHIEF_points(reflector, P = 10, start='centre', method='uniform', scale=0.45, scale_mode='diameter-scale')
-    internal_points = get_CHIEF_points(reflector, P=-1, start='tetra-random')
+    internal_points = get_CHIEF_points(reflector, P=10000, start='tetra-random')
     H_CHIEF = get_cache_or_compute_H(reflector, board, path=path, use_cache_H=False, internal_points=internal_points, method='OLS')
     # E_CHIEF = compute_E(reflector, p, board, H=H_CHIEF)
 
@@ -54,10 +54,16 @@ else:
     # H,H_CHIEF, internal_points = pickle.load(open('./data/WT-lam2-objs.bin', 'rb'))
 
 # exit()
-start = create_points(1,1,0,-0.03,0.03)
+stand = create_points(1,1,0,-0.035,0.02)
+start = create_points(1,1,0,-0.035,0.03)
+stand_to_start = interpolate_points(stand, start, n=200)
+
 end = create_points(1,1,0,0.03,0.03)
 path = interpolate_points(start, end, n=15000)
 
+path = stand_to_start + path
+
+# exit()
 
 # origin = create_points(0,0,0,0,0)
 # path = interpolate_circle(origin, 0.01, n = 100)
@@ -65,7 +71,7 @@ path = interpolate_points(start, end, n=15000)
 
 prev_U  = [None, None]
 
-def compute_trap(point,Hmat, baord, start, prev, lr):
+def compute_trap(point,Hmat, board, start, prev, lr):
 
     def min_U(transducer_phases: Tensor, points:Tensor, board:Tensor, targets:Tensor = None, **objective_params):
         U = BEM_gorkov_analytical(transducer_phases, points, reflector, internal_points=None, path=path, board=board, H=Hmat, dims='Z')
@@ -137,7 +143,7 @@ for n,p in enumerate(path):
     # print(n, xload.sum(), xCHIEFload.sum())
 
     write_to_file(x, f'./Resonance/data/compare_reflector_wobble_flat/Z/Z-holos-phase/BEM/{n}.csv', 1, num_transducers=256, flip=False)
-    write_to_file(xCHIEF, f'./Resonance/data/compare_reflector_wobble_flat/Z/Z-holos-phase/CHIEf/{n}.csv', 1, num_transducers=256, flip=False)
+    write_to_file(xCHIEF, f'./Resonance/data/compare_reflector_wobble_flat/Z/Z-holos-phase/CHIEF/{n}.csv', 1, num_transducers=256, flip=False)
 
     # if holo is not None: print(n,(holo.angle() - xload.angle()).abs().mean(), (holo_CHIEF.angle() - xCHIEFload.angle()).abs().mean())
 
