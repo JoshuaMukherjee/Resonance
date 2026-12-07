@@ -24,7 +24,8 @@ reflector = load_scatterer(path + '/LargeTunnel-Stand-lam2.stl')
 # d = wavelength*5
 bounds = reflector.bounds()
 scale_to_diameter(reflector, (bounds[1] - bounds[0])/1000)
-# vedo.show(reflector, axes=1)
+vedo.show(reflector, axes=1)
+exit()
 
 print(BOARD_POSITIONS)
 print(reflector.bounds())
