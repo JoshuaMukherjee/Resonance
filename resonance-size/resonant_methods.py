@@ -40,7 +40,7 @@ for i,d in enumerate(ds):
     scale_to_diameter(reflector, d)
     centre_scatterer(reflector)
 
-    p = get_tetra_centroids(reflector)
+    p = get_tetra_centroids(reflector, seed=100)
     centres = get_centres_as_points(reflector)
     M = centres.shape[2]
 
@@ -82,7 +82,7 @@ for i,d in enumerate(ds):
     pressure_CHIEF_rect = propagate_BEM_pressure(x_focus, p, reflector, H=H_CHIEF_rect, path=path ,board=board).mean().item()
     pressure_ac = propagate_BEM_pressure(x_focus, p, reflector, H=Hac, path=path, board=board ).mean().item()
     pressure_par = propagate_BEM_pressure(x_focus, p, infected_scatterer, H=Hpar, path=path , board=board).mean().item()
-    pressure_bm = propagate_BEM_pressure(x_focus, p, reflector, H=Hbm, path=path , board=board).mean().item()
+    # pressure_bm = propagate_BEM_pressure(x_focus, p, reflector, H=Hbm, path=path , board=board).mean().item()
     # pressure_bm_good = propagate_BEM_pressure(x_focus, p, reflector, H=Hbmgood, path=path , board=board).mean().item()
     pressure_ring = propagate_BEM_pressure(x_focus, p, shell_scatterer, H=Hring, path=path, board=board ).mean().item()
 
@@ -91,7 +91,7 @@ for i,d in enumerate(ds):
     pressures_CHIEF_rect.append(pressure_CHIEF_rect)
     pressures_ac.append(pressure_ac)
     pressures_par.append(pressure_par)
-    pressures_bm.append(pressure_bm)
+    # pressures_bm.append(pressure_bm)
     # pressures_bm_good.append(pressure_bm_good)
     pressures_ring.append(pressure_ring)
 
@@ -107,7 +107,7 @@ plt.plot(ds, pressures_CHIEF, label = 'CHIEF')
 plt.plot(ds, pressures_CHIEF_rect, label = 'CHIEF (Rect, OLS)')
 plt.plot(ds, pressures_ac, label='Modified Green')
 plt.plot(ds, pressures_par, label='Parasite')
-plt.plot(ds, pressures_bm, label='Burton-Miller (Finite Differences, i/k)')
+# plt.plot(ds, pressures_bm, label='Burton-Miller (Finite Differences, i/k)')
 # plt.plot(ds, pressures_bm_good, label='Burton-Miller (Finite Differences, i/20k)')
 plt.plot(ds, pressures_ring, label='ICA-Ring')
 

@@ -57,6 +57,9 @@ Epar,Fpar,Gpar,Hpar = compute_E(infected_scatterer, p,board=board, path=path, us
 internal_points  = get_CHIEF_points(scatterer, P = 50, method='tetra-random')
 Echief,Fchief,Gchief,Hchief = compute_E(scatterer, p,board=board, path=path, use_cache_H=False, p_ref=p_ref,H_method=H_method, return_components=True, internal_points=internal_points)
 
+Echief_r,Fchief_r,Gchief_r,Hchief_r = compute_E(scatterer, p,board=board, path=path, use_cache_H=False, p_ref=p_ref,H_method=H_method, return_components=True, internal_points=internal_points, CHIEF_mode='rect')
+
+
 
 Ebm,Fbm,Gbm,Hbm = compute_E(scatterer, p,board=board, path=path, use_cache_H=False, p_ref=p_ref,H_method=H_method, return_components=True, h=1e-3, BM_alpha=(1j)/(k))
 
@@ -75,15 +78,17 @@ Eshell,Fshell,Gshell,Hshell = compute_E(shell_scatterer, p,board=board, path=pat
 
 
 
-Visualise(*ABC(d/2 + 0.0005), x,colour_functions=[propagate_BEM_pressure, propagate_BEM_pressure, propagate_BEM_pressure, propagate_BEM_pressure, propagate_BEM_pressure], res=(500,500),
+Visualise(*ABC(d/2 + 0.0005), x,colour_functions=[propagate_BEM_pressure, propagate_BEM_pressure, propagate_BEM_pressure, propagate_BEM_pressure,propagate_BEM_pressure, propagate_BEM_pressure], res=(500,500),
             colour_function_args=[{'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":H},
+                                  {'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hchief, 'internal_points':internal_points},
+                                  {'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hchief_r, 'internal_points':internal_points},
                                   {'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hac, 'a':a,'c':c},
                                   {'scatterer':infected_scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hpar, 'alphas':infected_alphas},
-                                  {'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hchief, 'internal_points':internal_points},
+                                  
                                   # {'scatterer':scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hbm},
                                   {'scatterer':shell_scatterer,'board':board,'path':path,"use_cache_H":False,"p_ref":p_ref,'k':k,"H":Hshell, "alphas":shell_alphas},
                                 ], 
-            titles=["BEM", 'Modified Greens Function', 'Parasitic Body', 'CHIEF', "ICA-Ring"],
-            arrangement=(1,5),
+            titles=["BEM", 'CHIEF', 'CHIEF Rect.', 'Modified\nGreens Function', 'Parasitic Body', "ICA-Ring"],
+            arrangement=(1,6),
             
             vmax=500)

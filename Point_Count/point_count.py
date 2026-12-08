@@ -40,7 +40,7 @@ for i,d in enumerate(ds):
     scale_to_diameter(scatterer, d)
 
     A = compute_A(scatterer)
-    p = get_tetra_centroids(scatterer)
+    p = get_tetra_centroids(scatterer, seed=100)
         
     
     for rep in range(repeats):

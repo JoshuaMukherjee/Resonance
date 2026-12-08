@@ -19,7 +19,7 @@ scatterer = load_scatterer(path + 'Sphere-lam2.stl')
 board = BOTTOM_BOARD
 
 
-d = wavelength*2
+d = wavelength*0.4
 centre_scatterer(scatterer)
 scale_to_diameter(scatterer, diameter=d)
 

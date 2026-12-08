@@ -49,7 +49,7 @@ for i,d in enumerate(ds):
     reflector = load_scatterer(path + '/sphere-lam2.stl')
     scale_to_diameter(reflector, d)
     centre_scatterer(reflector)
-    p = get_tetra_centroids(reflector)
+    p = get_tetra_centroids(reflector,seed=100)
 
 
     A = compute_A(reflector)
